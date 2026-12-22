@@ -1,0 +1,44 @@
+[package]
+name = "rustpanel-battery"
+version = "0.1.0"
+edition = "2024"
+description = "Rust Panel plugin: battery levels of wireless mice, keyboards, headsets, controllers and phones"
+# Not published until the licences of the driver sources are settled (README, Credits and licence).
+publish = false
+
+[lib]
+name = "rustpanel_battery"
+
+[dependencies]
+# The SDK and protocol crates live in the rust-panel workspace. The two repos
+# must be checked out side by side.
+plugin-sdk = { path = "../rust-panel/crates/plugin-sdk" }
+anyhow = "1"
+tracing = "0.1"
+windows-sys = { version = "0.61", features = [
+    "Win32_Devices_Bluetooth",
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Devices_HumanInterfaceDevice",
+    "Win32_Devices_Properties",
+    "Win32_Devices_SerialCommunication",
+    "Win32_Networking_WinSock",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_Environment",
+    "Win32_System_IO",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Ole",
+    "Win32_System_Pipes",
+    "Win32_System_Power",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_System_WindowsProgramming",
+    "Win32_UI_Input_XboxController",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[lints.rust]
+unsafe_code = "deny"

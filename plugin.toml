@@ -1,0 +1,5 @@
+id = "RustPanel.Battery"
+name = "Battery"
+version = "0.1.0"
+protocol = 2
+elevated = false
