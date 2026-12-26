@@ -64,9 +64,11 @@ fn migrate_old_config() {
         .join("plugins");
     let old = dir.join("RustPanel.Battery.toml");
     let new = dir.join("f3nn3x.themely.battery.toml");
+    let partial = dir.join("f3nn3x.themely.battery.toml.tmp");
     if !new.exists()
         && old.exists()
-        && let Err(error) = std::fs::copy(&old, &new)
+        && let Err(error) =
+            std::fs::copy(&old, &partial).and_then(|_| std::fs::rename(&partial, &new))
     {
         tracing::warn!(%error, "cannot carry the settings to the new plugin id");
     }

@@ -6,6 +6,8 @@
   published on themely.dev. `aliases = ["RustPanel.Battery"]` keeps the old
   `plugins.RustPanel.Battery.*` keys working, so existing screens need no change.
 - Saved settings are copied to the new id at the first start.
+- With an older copy (id `RustPanel.Battery`) installed: close Rust Panel and
+  remove that plugin's old folder first. Your settings are kept.
 - The release build carries no paths of the machine that built it.
 
 ## 0.1.0

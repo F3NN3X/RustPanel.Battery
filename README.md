@@ -34,6 +34,12 @@ lists in `aliases`: Rust Panel publishes the same entries under
 are copied to the new id at the first start. The folder and the exe keep their
 names.
 
+If you have an older copy with the id `RustPanel.Battery`, close Rust Panel and
+remove its `RustPanel.Battery` folder (in `%LOCALAPPDATA%\RustPanel\plugins` or
+`C:\Program Files\RustPanel\plugins`) before you install this one. Rust Panel does
+not put the new id over the old folder, and two copies would both run. Your
+settings are in a file beside the folder and are kept.
+
 ## Data API keys
 
 `plugins.f3nn3x.themely.battery.<container>.<entry>`
