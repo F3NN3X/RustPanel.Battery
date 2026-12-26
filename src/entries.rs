@@ -7,7 +7,7 @@ use rust_panel_plugin_sdk::{
 use crate::config;
 use crate::tracker::Device;
 
-pub const PLUGIN_ID: &str = "RustPanel.Battery";
+pub const PLUGIN_ID: &str = "f3nn3x.themely.battery";
 /// How often results are looked for. How often devices are checked is a setting.
 pub const INTERVAL_MS: u64 = 1000;
 pub const CHECK_NOW: &str = "check_now";
