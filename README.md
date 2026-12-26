@@ -26,9 +26,17 @@ Run one program that reads batteries at a time: close the battery monitor app
 and switch off Peripherals in Sidegrid 1.x. Some headsets (ATK serial models,
 Razer Kraken V3 Pro) can only be opened by one program.
 
+## Id and old keys
+
+The plugin's id is `f3nn3x.themely.battery`. It was `RustPanel.Battery`, which `plugin.toml`
+lists in `aliases`: Rust Panel publishes the same entries under
+`plugins.RustPanel.Battery.*` too, so screens made before keep working. Saved settings
+are copied to the new id at the first start. The folder and the exe keep their
+names.
+
 ## Data API keys
 
-`plugins.RustPanel.Battery.<container>.<entry>`
+`plugins.f3nn3x.themely.battery.<container>.<entry>`
 
 | Container | Entry | Kind | Value |
 | --- | --- | --- | --- |

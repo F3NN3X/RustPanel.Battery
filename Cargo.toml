@@ -1,6 +1,6 @@
 [package]
 name = "rustpanel-battery"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Rust Panel plugin: battery levels of wireless mice, keyboards, headsets, controllers and phones"
 # Not published until the licences of the driver sources are settled (README, Credits and licence).

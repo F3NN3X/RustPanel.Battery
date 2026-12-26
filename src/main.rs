@@ -52,7 +52,28 @@ fn dump(seconds: u64) -> Result<()> {
     Ok(())
 }
 
+/// The plugin's id changed from `RustPanel.Battery` to `f3nn3x.themely.battery` for Themely publishing.
+/// The SDK names the saved config after the id, so copy the old one once instead of losing the
+/// user's settings.
+fn migrate_old_config() {
+    let Some(local) = std::env::var_os("LOCALAPPDATA") else {
+        return;
+    };
+    let dir = std::path::PathBuf::from(local)
+        .join("RustPanel")
+        .join("plugins");
+    let old = dir.join("RustPanel.Battery.toml");
+    let new = dir.join("f3nn3x.themely.battery.toml");
+    if !new.exists()
+        && old.exists()
+        && let Err(error) = std::fs::copy(&old, &new)
+    {
+        tracing::warn!(%error, "cannot carry the settings to the new plugin id");
+    }
+}
+
 fn main() -> Result<()> {
+    migrate_old_config();
     let mut args = std::env::args().skip(1);
     if args.next().as_deref() == Some("--dump") {
         return dump(args.next().and_then(|n| n.parse().ok()).unwrap_or(5));
